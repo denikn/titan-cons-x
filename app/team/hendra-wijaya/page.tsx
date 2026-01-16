@@ -94,8 +94,8 @@ export default function LeaderProfilePage() {
                             </span>
                             <span
                                 className={`block text-xl font-bold transition flex items-center gap-2 ${stat.isActive
-                                        ? "text-[#D4F238] group-hover:text-white"
-                                        : "text-white group-hover:text-[#D4F238]"
+                                    ? "text-[#D4F238] group-hover:text-white"
+                                    : "text-white group-hover:text-[#D4F238]"
                                     }`}
                             >
                                 {stat.isActive && (
@@ -259,8 +259,8 @@ export default function LeaderProfilePage() {
                                 <li key={index} className="relative group">
                                     <span
                                         className={`absolute -left-[37px] top-1 w-4 h-4 bg-[#0f0f0f] border rounded-full transition ${index === 0
-                                                ? "border-[#D4F238] group-hover:bg-[#D4F238]"
-                                                : "border-gray-600 group-hover:border-[#D4F238]"
+                                            ? "border-[#D4F238] group-hover:bg-[#D4F238]"
+                                            : "border-gray-600 group-hover:border-[#D4F238]"
                                             }`}
                                     ></span>
                                     <h4 className="text-xl font-bold text-white mb-2">
@@ -304,7 +304,7 @@ export default function LeaderProfilePage() {
                         </Link>
                     </div>
                     <div className="group overflow-hidden relative cursor-pointer">
-                        <Link href="#" className="block w-full h-full">
+                        <Link href="/projects/nexus-hub" className="block w-full h-full">
                             <img
                                 src="https://casaindonesia.com/lkgallery/images/8ekja4_190607154627-museum-of-the-future-9-full-169.jpeg"
                                 alt="Nexus Hub"
@@ -318,7 +318,7 @@ export default function LeaderProfilePage() {
                         </Link>
                     </div>
                     <div className="group overflow-hidden relative cursor-pointer">
-                        <Link href="#" className="block w-full h-full">
+                        <Link href="/projects/uluwatu-resort" className="block w-full h-full">
                             <img
                                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop"
                                 alt="Uluwatu Cliff"
@@ -338,7 +338,7 @@ export default function LeaderProfilePage() {
 
             {/* Next Profile Section */}
             <section className="h-[50vh] relative group overflow-hidden border-t border-white/20">
-                <Link href="#" className="block w-full h-full relative hover-trigger">
+                <Link href="/team/sarah-danubrata" className="block w-full h-full relative hover-trigger">
                     <div className="absolute inset-0 z-0">
                         <img
                             src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=2670&auto=format&fit=crop"

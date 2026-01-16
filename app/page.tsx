@@ -52,7 +52,8 @@ const projects = [
     location: "Surabaya",
     type: "Industrial",
     size: "12 Hectares",
-    image: "https://scx2.b-cdn.net/gfx/news/2017/adronetaxion.jpg",
+    image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2000&auto=format&fit=crop",
+    href: "/projects/nexus-hub",
   },
   {
     title: "Uluwatu Cliff Resort",
@@ -61,13 +62,15 @@ const projects = [
     size: "5 Star",
     image:
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1000&auto=format&fit=crop",
+    href: "/projects/uluwatu-resort",
   },
   {
-    title: "Shanghai Trains Station",
+    title: "Shanghai Train Station",
     location: "Shanghai",
-    type: "Hospitality",
-    size: "5 Star",
-    image: "https://cdn.images.express.co.uk/img/dynamic/78/590x/1992214_1.jpg",
+    type: "Transportation",
+    size: "500K Daily",
+    image: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=2000&auto=format&fit=crop",
+    href: "/projects/shanghai-station",
   },
 ];
 
@@ -385,8 +388,8 @@ export default function Home() {
                 >
                   <span
                     className={`absolute -left-[39px] md:-left-[71px] top-2 w-5 h-5 bg-black border-2 rounded-full transition duration-300 ${activeBlueprintIndex === index
-                        ? "border-[#D4F238] bg-[#D4F238]"
-                        : "border-gray-600 group-hover:border-[#D4F238] group-hover:bg-[#D4F238]"
+                      ? "border-[#D4F238] bg-[#D4F238]"
+                      : "border-gray-600 group-hover:border-[#D4F238] group-hover:bg-[#D4F238]"
                       }`}
                   ></span>
                   <h3 className="text-3xl font-[family-name:var(--font-syne)] font-bold mb-4 group-hover:text-[#D4F238] transition">
@@ -427,10 +430,10 @@ export default function Home() {
                 >
                   <div
                     className={`absolute inset-0 mix-blend-overlay z-10 ${index === 0
-                        ? "bg-blue-900/20"
-                        : index === 1
-                          ? "bg-[#D4F238]/10"
-                          : "bg-red-900/20"
+                      ? "bg-blue-900/20"
+                      : index === 1
+                        ? "bg-[#D4F238]/10"
+                        : "bg-red-900/20"
                       }`}
                   ></div>
                   <img
@@ -636,16 +639,19 @@ export default function Home() {
               name: "Sarah Danubrata",
               role: "Head of Architecture",
               img: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop",
+              href: "/team/sarah-danubrata",
             },
             {
               name: "David Santoso",
               role: "Chief Engineer",
               img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=800&auto=format&fit=crop",
+              href: "/team/david-santoso",
             },
             {
               name: "Michael Chen",
               role: "Project Director",
               img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop",
+              href: "/team/michael-chen",
             },
           ].map((member, index) => (
             <div key={index} className="group relative">
