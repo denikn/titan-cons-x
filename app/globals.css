@@ -1,26 +1,281 @@
 @import "tailwindcss";
 
+/* ========================================
+   TITAN INFRASTRUCTURE - Global Styles
+   ======================================== */
+
+/* CSS Variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --titan-black: #050505;
+  --titan-dark: #0f0f0f;
+  --titan-yellow: #D4F238;
+  --titan-gray: #2a2a2a;
 }
 
+/* Tailwind Theme */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-titan-black: var(--titan-black);
+  --color-titan-dark: var(--titan-dark);
+  --color-titan-yellow: var(--titan-yellow);
+  --color-titan-gray: var(--titan-gray);
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Syne', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Base Styles */
+body {
+  background-color: var(--titan-black);
+  color: #ffffff;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--titan-yellow);
+  color: black;
+}
+
+/* ========================================
+   CUSTOM CURSOR
+   ======================================== */
+.cursor-dot,
+.cursor-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--titan-yellow);
+}
+
+.cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(212, 242, 56, 0.5);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+/* ========================================
+   TEXT UTILITIES
+   ======================================== */
+.text-outline {
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  color: transparent;
+}
+
+.text-outline-dark {
+  -webkit-text-stroke: 1px rgba(0, 0, 0, 0.1);
+  color: transparent;
+}
+
+/* ========================================
+   GRID BACKGROUND
+   ======================================== */
+.bg-grid {
+  background-image: linear-gradient(to right, #222 1px, transparent 1px),
+    linear-gradient(to bottom, #222 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(to bottom, transparent, black, transparent);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 5%,
+    black 40%,
+    black 70%,
+    transparent 95%
+  );
+}
+
+/* ========================================
+   VIDEO SECTION CURSOR
+   ======================================== */
+.video-cursor-area:hover ~ .cursor-outline {
+  width: 100px;
+  height: 100px;
+  background-color: var(--titan-yellow);
+  mix-blend-mode: difference;
+  border: none;
+}
+
+.video-cursor-area:hover ~ .cursor-dot {
+  opacity: 0;
+}
+
+/* ========================================
+   FAQ ACCORDION
+   ======================================== */
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out;
+}
+
+.faq-active .faq-content {
+  max-height: 200px;
+}
+
+.faq-active i {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--titan-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+}
+
+/* ========================================
+   LOADER
+   ======================================== */
+.loader {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+@keyframes scan {
+  0% {
+    top: -20%;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 120%;
+    opacity: 0;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-scan {
+  animation: scan 4s linear infinite;
+}
+
+/* ========================================
+   MARQUEE
+   ======================================== */
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ========================================
+   SPIN SLOW
+   ======================================== */
+.animate-spin-slow {
+  animation: spin 10s linear infinite;
+}
+
+/* ========================================
+   SWIPER PAGINATION
+   ======================================== */
+.swiper-pagination-bullet {
+  background: #444;
+  opacity: 1;
+  width: 8px;
+  height: 8px;
+  margin: 0 6px !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: var(--titan-yellow) !important;
+  width: 24px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+/* ========================================
+   FORM STYLES
+   ======================================== */
+.form-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 1rem 0;
+  width: 100%;
+  transition: all 0.3s;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-input:focus {
+  outline: none;
+  border-bottom: 1px solid var(--titan-yellow);
+}
+
+.form-label {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.project-type-input:checked + label {
+  background-color: var(--titan-yellow);
+  color: black;
+  border-color: var(--titan-yellow);
+}
+
+/* ========================================
+   MAP CONTAINER
+   ======================================== */
+.map-container iframe {
+  filter: grayscale(100%) invert(92%) contrast(120%);
+  -webkit-filter: grayscale(100%) invert(92%) contrast(120%);
+  pointer-events: none;
+}
+
+.map-container:hover iframe {
+  pointer-events: auto;
+}
+
+/* ========================================
+   RESPONSIVE CURSOR (disable on mobile)
+   ======================================== */
+@media (max-width: 768px) {
+  body {
+    cursor: auto;
+  }
+  .cursor-dot,
+  .cursor-outline {
+    display: none;
+  }
 }
